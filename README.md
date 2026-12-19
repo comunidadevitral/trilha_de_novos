@@ -34,16 +34,11 @@ trilha_de_novos/
 │   └── pdf/                # Versões .pdf — baixadas pelo site (upload manual)
 ├── docs/MANUTENCAO.md      # Contrato de manutenção de conteúdo dos passos
 ├── docs/ATUALIZACAO-GERAL.md  # Runbook de atualização geral do projeto (ponto de entrada)
-├── docs/ORIENTACAO-AJUSTE-DATA-DRIVEN.md  # Texto reutilizável para normalizar outros sites
-├── docs/ORIENTACAO-BOOTSTRAP-CONTRATO.md  # Texto para criar o contrato em outro site (bootstrap)
-├── docs/auditoria-2026-07-31.md  # Relatório de auditoria do site (2026-07-31)
-├── docs/auditoria-2026-08-02.md  # Relatório de auditoria técnica (2026-08-02)
 ├── favicon.svg             # Favicon do site
 ├── og-image.svg            # Imagem de compartilhamento (Open Graph)
 ├── 404.html                # Página de erro 404 personalizada
 ├── openspec/               # Artefatos OpenSpec (proposal, specs, design, tasks)
 ├── CLAUDE.md               # Regras de Ouro + instruções para IA
-├── CHANGELOG.md            # Histórico de versões
 └── README.md
 ```
 
@@ -195,7 +190,6 @@ Todo o conteúdo dos 9 passos vive em `dados/passos.json`. **Nunca edite `passo-
 
 - **Branch ativa:** `homologacao`
 - **Branch de produção:** `main`
-- **Tags:** v1.0.0 a v2.29.x (ver [CHANGELOG.md](CHANGELOG.md))
 - **GitHub Pages:** https://ismaelmmachado.github.io/trilha_de_novos
 
 ## Repositório

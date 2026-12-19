@@ -218,3 +218,17 @@ Este projeto usa OpenSpec para spec-driven development. Os comandos são **globa
 - `/opsx-archive` — arquivar a change e sincronizar deltas nas main specs
 - `/opsx-sync` — sincronizar delta specs para as main specs
 - `/opsx-update` — revisar e manter coerentes os artefatos de uma change
+
+## Agent skills
+
+### Issue tracker
+
+Issues são trackadas como arquivos markdown locais em `.scratch/<feature>/` deste repositório (tracker local de markdown, sem GitHub Issues). Veja `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Labels de triage padrão: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. Veja `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Layout single-context: `GLOSSARY.md` na raiz do repositório e ADRs em `docs/adr/`. Veja `docs/agents/domain.md`.

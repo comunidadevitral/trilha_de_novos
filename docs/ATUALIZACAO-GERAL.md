@@ -11,9 +11,8 @@ fluxo de ponta a ponta. Leia-o por completo antes de começar.
 A atualização geral cobre **tudo**:
 
 - **Conteúdo:** revisão dos 9 passos (`dados/passos.json`)
-- **Código:** correções pendentes da auditoria técnica (`docs/auditoria-2026-08-02.md`)
 - **Verificação:** checklist de qualidade (Regra de Ouro, NVT, placeholders, HTML, `?v=`)
-- **Versionamento e salvamento:** CHANGELOG, tag, push `homologacao` e `main`
+- **Versionamento e salvamento:** tag, push `homologacao` e `main`
 
 ---
 
@@ -67,26 +66,9 @@ Leia antes de mexer em qualquer arquivo:
    `docs/MANUTENCAO.md`, seção 7): todo PDF baixável precisa ter o nome contendo o
    token do passo (ex.: `PASSO 8`). Se faltar, o botão mostra "Apostila em breve".
 
-### Etapa 3 — Código (correções pendentes da auditoria)
+### Etapa 3 — Código
 
-Aplique os itens pendentes de `docs/auditoria-2026-08-02.md`:
-
-| Prioridade | Item | Descrição resumida |
-|---|---|---|
-| Alta | **I2** | Contraste do hover do botão "voltar ao topo" (branco sobre amarelo) |
-| Alta | **I3** | `index.html` sem fallback para JavaScript desativado |
-| Alta | **I4** | `aria-label` do logo divergente entre index e demais páginas |
-| Alta | **I5** | Estado do git pendente (arquivos deletados / CLAUDE.md sem commit) |
-| Média | **M5** | `og-image` em SVG → exportar PNG (compartilhamento) |
-| Média | **M6** | `print.css` não cobre mapa nem grid de passos |
-| Média | **M7** | Terminologia "Estação 1" (index) vs "Etapa 1" (passos) |
-| Média | **M8** | Convenção `?v=` (subir a cada mudança de CSS) |
-| Baixa | **M1** | `<th>` sem `scope="col"` nas tabelas do mapa |
-| Baixa | **M2** | Meta description longas demais nas passos (≤ 160 caracteres) |
-| Baixa | **M3** | CSS morto (4 classes sem uso) |
-| Baixa | **M4** | `.dica` com `border-color` sem `border-width`/`border-style` |
-
-> ✅ O item **I1** (gerador hardcoded) já foi resolvido na v2.13.0 — não reaplicar.
+Revise o gerador `scripts/gerar-passos.js` e os arquivos CSS se houver correções pendentes de estilo ou lógica de geração.
 
 ### Etapa 4 — Regenerar
 
@@ -102,9 +84,8 @@ Passe o checklist da seção 4 abaixo. Corrija o que falhar e regenere novamente
 
 ### Etapa 6 — Versionar e salvar
 
-1. Atualize `CHANGELOG.md` com a nova entrada de versão.
-2. Suba o `?v=` se houver mudança de CSS.
-3. Salve seguindo a **Regra de Salvamento** do `CLAUDE.md`:
+1. Suba o `?v=` se houver mudança de CSS.
+2. Salve seguindo a **Regra de Salvamento** do `CLAUDE.md`:
    - commit + tag na branch `homologacao`
    - push `homologacao --tags`
    - sincronize `main` (fast-forward) quando for para produção
@@ -124,36 +105,14 @@ Antes de finalizar qualquer atualização geral:
 | Landing | `index.html` carrega os passos via JSON (cards corretos) |
 | Cache-busting | `?v=` subiu se houve mudança de CSS (todas as páginas + gerador) |
 | Apostilas | PDFs baixáveis de todos os passos em `docs/apostilas/pdf/`, nomes contêm o token; `docs/apostilas` de `homologacao` igual a `main` |
-| Auditoria | Itens I2–I5 e M1–M8 aplicados ou conscientemente adiados |
-| Versionamento | CHANGELOG atualizado; tag criada; `homologacao` e `main` sincronizados |
+| Versionamento | Tag criada; `homologacao` e `main` sincronizados |
 
 ---
 
-## 5. Status das pendências da auditoria (controle)
-
-Marque conforme for resolvendo (usado para rastrear, não substitui a auditoria):
-
-- [ ] I2 — contraste hover back-to-top
-- [ ] I3 — fallback sem JS no index
-- [ ] I4 — aria-label do logo
-- [ ] I5 — estado do git
-- [ ] M1 — scope no th
-- [ ] M2 — meta description ≤ 160
-- [ ] M3 — CSS morto
-- [ ] M4 — border-color do .dica
-- [ ] M5 — og-image PNG
-- [ ] M6 — print do mapa/grid
-- [ ] M7 — Estação vs Etapa
-- [ ] M8 — convenção ?v=
-
----
-
-## 6. Referências
+## 5. Referências
 
 | Documento | Papel |
 |---|---|
 | `CLAUDE.md` | Regra de Ouro + Regra de Salvamento |
 | `docs/MANUTENCAO.md` | Contrato de manutenção de conteúdo |
-| `docs/auditoria-2026-08-02.md` | Auditoria técnica (achados I1–I5, M1–M8) |
 | `README.md` | Visão geral e estrutura do projeto |
-| `CHANGELOG.md` | Histórico de versões |
