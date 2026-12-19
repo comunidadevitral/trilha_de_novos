@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { format } = require('./format');
 
 const passos = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'dados', 'passos.json'), 'utf-8'));
 
@@ -52,15 +53,6 @@ function renderPageHeader(passo) {
 </div>`;
 }
 
-function inlineFormat(texto) {
-  if (!texto) return texto;
-  return String(texto)
-    .replace(/### (.+)/g, '<strong>$1</strong>')
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*(.+?)\*/g, '<em>$1</em>')
-    .replace(/\n/g, '<br>');
-}
-
 function deveRenderizar(passo, secao) {
   return !(passo.ocultar_secoes || []).includes(secao);
 }
@@ -90,8 +82,8 @@ function renderParaComecar(passo) {
 <div class="step-section">
   ${renderSectionHeader('📖', 'Para Começar')}
   <div class="step-section-content">
-    <p>${inlineFormat(passo.para_comecar.texto)}</p>
-    <p><strong>Pergunta para o diálogo:</strong> ${inlineFormat(passo.para_comecar.pergunta)}</p>
+    <p>${format(passo.para_comecar.texto)}</p>
+    <p><strong>Pergunta para o diálogo:</strong> ${format(passo.para_comecar.pergunta)}</p>
     <div class="para-comecar-footer">
       <a href="#" class="download-btn apostila-btn" data-apostila-token="${passo.pdf}" aria-busy="true">
         <span class="download-icon">↓</span>
@@ -119,7 +111,7 @@ function renderFerramentas(passo) {
           <span class="ferramenta-icon">${f.icon || '🛠️'}</span>
           <div class="ferramenta-info">
             <strong>${f.nome}</strong>
-            <span>${inlineFormat(f.descricao) || ''}</span>
+            <span>${format(f.descricao) || ''}</span>
           </div>
         </div>
         <a class="ferramenta-link" href="${f.link}" target="_blank" rel="noopener noreferrer">${f.rotulo || 'Abrir'}</a>
@@ -158,7 +150,7 @@ function renderOuca(passo) {
           <span class="aprofunde-item-icon">🎧</span>
           <div class="aprofunde-item-info">
             <strong>${ouca.titulo || 'Ouça agora'}</strong>
-            <span>${inlineFormat(ouca.descricao) || ''}</span>
+            <span>${format(ouca.descricao) || ''}</span>
           </div>
         </div>
         <a class="aprofunde-link" href="${ouca.src}" target="_blank" rel="noopener noreferrer">Ouvir</a>
@@ -200,7 +192,7 @@ function renderAprofunde(passo) {
           <span class="aprofunde-item-icon">${icon}</span>
           <div class="aprofunde-item-info">
             <strong>${item.titulo}</strong>
-            <span>${inlineFormat(item.descricao) || ''}</span>
+            <span>${format(item.descricao) || ''}</span>
           </div>
         </div>
         ${link}
@@ -224,11 +216,11 @@ function renderPratique(passo) {
   <div class="step-section-content">
     <div class="pratique-experimento">
       <strong class="pratique-label">Praticar</strong>
-      <p>${inlineFormat(passo.pratique.experimento)}</p>
+      <p>${format(passo.pratique.experimento)}</p>
     </div>
     <div class="pratique-pergunta">
       <strong>Pergunta da semana</strong>
-      <p>${inlineFormat(passo.pratique.pergunta)}</p>
+      <p>${format(passo.pratique.pergunta)}</p>
     </div>
   </div>
 </div>`;
@@ -240,7 +232,7 @@ function renderOrganizese(passo) {
 <div class="step-section">
   ${renderSectionHeader('📋', 'Organize-se')}
   <div class="step-section-content">
-    <p>${inlineFormat(passo.organizese.introducao)}</p>
+    <p>${format(passo.organizese.introducao)}</p>
     <div class="week-plan-grid">`;
 
   for (const dia of passo.organizese.dias) {
@@ -249,7 +241,7 @@ function renderOrganizese(passo) {
       <div class="week-day-card">
         <strong>${nomeCompleto}</strong>`;
     if (dia.texto) {
-      html += `\n        <span>${inlineFormat(dia.texto)}</span>`;
+      html += `\n        <span>${format(dia.texto)}</span>`;
     } else {
       html += `\n        <span class="day-empty">Em breve</span>`;
     }
@@ -286,8 +278,16 @@ function renderFooter() {
 </footer>`;
 }
 
-function gerarPagina(passo) {
-  const html = `<!DOCTYPE html>
+/**
+ * Monta o HTML completo de uma página de passo.
+ *
+ * Interface: montarPagina(passo: object): string
+ *
+ * Recebe os dados do passo e retorna a string HTML pronta.
+ * Não toca no disco — é uma função pura, fácil de testar isoladamente.
+ */
+function montarPagina(passo) {
+  return `<!DOCTYPE html>
 <html lang="pt-BR" data-etapa="1">
 <head>
   <meta charset="UTF-8" />
@@ -341,10 +341,27 @@ function gerarPagina(passo) {
   <script src="scripts/apostilas.js"></script>
 </body>
 </html>`;
+}
 
-  const nomeArquivo = `passo-${passo.id}.html`;
+/**
+ * Escreve uma página HTML no disco.
+ *
+ * Interface: escreverPagina(nomeArquivo: string, html: string): void
+ *
+ * Separa a responsabilidade de I/O da lógica de renderização.
+ */
+function escreverPagina(nomeArquivo, html) {
   fs.writeFileSync(path.join(__dirname, '..', nomeArquivo), html, 'utf-8');
   console.log(`✓ Gerado: ${nomeArquivo}`);
+}
+
+/**
+ * Orquestra a geração de uma página: monta o HTML e escreve no disco.
+ */
+function gerarPagina(passo) {
+  const html = montarPagina(passo);
+  const nomeArquivo = `passo-${passo.id}.html`;
+  escreverPagina(nomeArquivo, html);
 }
 
 passos.forEach(gerarPagina);
