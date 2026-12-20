@@ -45,7 +45,7 @@
 }
 details.mapa-card summary {
   cursor: pointer;
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
 }
 details.mapa-card summary::-webkit-details-marker {
   color: var(--accent-text);
@@ -137,7 +137,7 @@ details.mapa-card[open] {
 .mapa-tabela th {
   text-align: left;
   padding: var(--space-sm) var(--space-md);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   font-size: 0.85rem;
   color: var(--accent-text);
 }
@@ -167,7 +167,7 @@ details.mapa-card[open] {
   }
   .mapa-tabela td::before {
     content: attr(data-label);
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     display: block;
     font-size: 0.8rem;
     color: var(--accent-text);

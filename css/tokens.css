@@ -2,6 +2,12 @@
   --font-heading: 'Playfair Display', Georgia, serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
+  /* === FONT WEIGHT === */
+  --fw-normal: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
   /* === COLORS NEUTRAS === */
   --color-bg: #FAFAF8;
   --color-surface: #FFFFFF;

@@ -50,8 +50,8 @@ function renderParaComecar(passo) {
     <p>${format(passo.para_comecar.texto)}</p>
     <p><strong>Pergunta para o diálogo:</strong> ${format(passo.para_comecar.pergunta)}</p>
     <div class="para-comecar-footer">
-      <a href="#" class="download-btn apostila-btn" data-apostila-token="${passo.pdf}" aria-busy="true">
-        <span class="download-icon">↓</span>
+      <a href="#" class="download-btn apostila-btn" data-apostila-token="${passo.pdf}" aria-busy="true" aria-label="Baixar apostila do Passo ${passo.id}">
+        <span class="download-icon" aria-hidden="true">↓</span>
         <span class="download-label">Carregando apostila…</span>
       </a>
     </div>

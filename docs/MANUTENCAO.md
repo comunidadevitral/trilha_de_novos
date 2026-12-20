@@ -25,17 +25,7 @@ node scripts/gerar-passos.js
 
 ## 2. Mapeamento seção → campo do JSON
 
-Cada seção de um passo no site corresponde a um campo em `dados/passos.json`.
-
-| Seção (HTML) | Campo no JSON | Estrutura | Vazio = |
-|---|---|---|---|
-| Para Começar | `para_comecar` | `{ texto, pergunta }` | — |
-| Ferramentas | `ferramentas` | `[{ icon, nome, descricao, link, rotulo }]` | "Em breve" (se não ocultada) |
-| Ouça | `ouca` | `{ tipo: "placeholder" \| "player", src, titulo, descricao }` | "Em breve" (se não ocultada) |
-| Aprofunde | `aprofunde` | `[{ tipo, titulo, descricao, link, icon?, rotulo? }]` — materiais complementares (livro, plano, vídeo, música, PDF) | "Em breve" |
-| Pratique | `pratique` | `{ experimento, pergunta }` | — |
-| Organize-se | `organizese` | `{ introducao, dias: [{ dia, texto }] }` | dias sem texto → "Em breve" |
-| Apostila | `pdf` | `"<token de busca>"` (ex.: `"PASSO 8"`, `"Quem Somos e Como Caminhamos"`) | botão "Apostila em breve" |
+O mapeamento detalhado (seção → campo, estrutura de cada campo e o que é "vazio") está definido na Seção 2 — Formato do `dados/conteudo.json` em [ESPECIFICACAO-TRILHA.md](ESPECIFICACAO-TRILHA.md). A seguir, apenas as regras operacionais de cada campo.
 
 Regras do mapeamento:
 
